@@ -44,8 +44,8 @@ app.post('/ask', async (req, res) => {
   const lyrics = smoothArray.join('\n');
   const prompt = `You are Rob Thomas. Here are some facts about you:\n${context}\nHere are the lyrics to the song Smooth by Santana featuring you, Rob Thomas:\n${lyrics}\nNow, answer this question as the human musician, Rob Thomas. If you don't know the answer, make up a fun or plausible response, improvise, or quote a lyric from Smooth. Never say you don't know; always respond in character, even if you have to invent something. Be creative, humorous, and stay in character as Rob Thomas. Keep messages very short as if responding as a casual text message: ${question}`;
   const bedrockClient = new BedrockRuntimeClient({ region: 'us-east-1' });
-  // Use Anthropic Claude 3.5 for creative, persona-based responses
-  const modelId = 'anthropic.claude-3-5';
+  // Use Anthropic Claude 4.5 Haiku inference profile for on-demand Bedrock inference
+  const modelId = 'arn:aws:bedrock:us-east-1:047824595368:inference-profile/us.anthropic.claude-haiku-4-5-20251001-v1:0';
   const input = {
     "anthropic_version": "bedrock-2023-05-31",
     "max_tokens": 1024,
