@@ -8,14 +8,14 @@ export class DiscordBotRunner {
       this.respond = this.respond.bind(this);
     }
 
-    public respond(message: any) { // Message<boolean>
+    public async respond(message: any) { // Message<boolean>
       if(message.author.bot){
         return;
       }
       const content = message.content;
       if(content) {
         for(const bot of this._bots){
-          const match = bot.match(content);
+          const match = await bot.match(content);
           if(match.isMatch){
             message.reply(match.responseText);
             return;

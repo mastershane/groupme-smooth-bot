@@ -19,7 +19,7 @@ export class GroupMeMessageMatchBotRunner {
     this.respond = this.respond.bind(this);
   }
 
-  public respond(req: CustomRequest<GroupMeRequest>, res: Response) {
+  public async respond(req: CustomRequest<GroupMeRequest>, res: Response) {
     const body = req.body;
 
     // without this check the bot will just trigger itself over and over
@@ -31,7 +31,7 @@ export class GroupMeMessageMatchBotRunner {
 
     if(body.text) {
       for(const bot of this._bots){
-        const match = bot.match(body.text);
+        const match = await bot.match(body.text);
         if(match.isMatch){
           res.writeHead(200);
           const message = this.postMessage(match.responseText);
