@@ -1,0 +1,21 @@
+{
+  "name": "smooth-bot-infra",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "deploy": "cdk synth --quiet --no-version-reporting && aws cloudformation deploy --template-file cdk.out/SmoothBotStack.template.json --stack-name SmoothBotStack --capabilities CAPABILITY_IAM CAPABILITY_NAMED_IAM",
+    "synth": "cdk synth",
+    "destroy": "cdk destroy"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.100.0",
+    "constructs": "^10.0.0"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.100.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}

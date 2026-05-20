@@ -8,7 +8,12 @@
     "build": "tsc",
     "prestart": "npm run build",
     "start": "node .",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "infra:install": "cd infra && npm install",
+    "infra:deploy": "cd infra && npm run deploy",
+    "infra:destroy": "cd infra && aws cloudformation delete-stack --stack-name SmoothBotStack",
+    "setup-key": "powershell -ExecutionPolicy Bypass -File scripts/setup-key.ps1",
+    "deploy": "powershell -ExecutionPolicy Bypass -File scripts/deploy.ps1"
   },
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.917.0",

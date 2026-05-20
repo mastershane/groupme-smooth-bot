@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(aws --version)",
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(cdk --version)",
+      "Bash(npx cdk *)",
+      "PowerShell(Set-Location \"C:\\\\Users\\\\shane\\\\OneDrive\\\\Documents\\\\GitHub\\\\groupme-smooth-bot\\\\infra\"; npx cdk synth --quiet --no-version-reporting 2>&1; Write-Host \"--- template size \\(bytes\\) ---\"; \\(Get-Item cdk.out/SmoothBotStack.template.json\\).Length)",
+      "Bash(aws ec2 *)",
+      "Bash(aws cloudformation *)"
+    ]
+  }
+}
