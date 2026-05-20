@@ -1,5 +1,5 @@
 import { smoothArray } from "./smooth-data";
-import { textCosineSimilarity } from "./cosine-similarity";
+import { textCosineSimilarity, lyricContainmentScore } from "./cosine-similarity";
 import { robDataArray } from "./rob-thomas-data";
 import { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime";
 
@@ -72,12 +72,15 @@ export class SmoothBot implements IMatchBot {
 	public async match(text: string) {
 		// removing the !gif keyword
 		const cleanText = text.replace(/!gif/ig, '').trim();
-		const bestMatch = smoothArray.map((smooth) => ({
-			line: smooth,
-			match: textCosineSimilarity(cleanText, smooth)
+		const bestMatch = smoothArray.map((lyricLine) => ({
+			line: lyricLine,
+			match: Math.max(
+				textCosineSimilarity(cleanText, lyricLine),
+				lyricContainmentScore(cleanText, lyricLine)
+			)
 		})).sort((a, b) => b.match - a.match)[0]
 
-		if (bestMatch.match > .95) {
+		if (bestMatch.match >= .90) {
 			let nextLineIndex = smoothArray.indexOf(bestMatch.line) + 1;
 			if (nextLineIndex >= smoothArray.length) {
 				nextLineIndex = 0;
@@ -85,7 +88,7 @@ export class SmoothBot implements IMatchBot {
 			return { isMatch: true, responseText: smoothArray[nextLineIndex] }
 		}
 
-		if (bestMatch.match > .66) {
+		if (bestMatch.match >= .60) {
 			return {
 				isMatch: true,
 				responseText: "Did you mean to sing the lyric '" + bestMatch.line + "' from the Grammy winning hit song Smooth by Santana f. Rob Thomas?"

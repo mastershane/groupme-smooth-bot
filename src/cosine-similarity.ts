@@ -71,3 +71,16 @@ export function textCosineSimilarity(strA: string, strB: string) {
 
 	return cosineSimilarity(termFreqVecA, termFreqVecB);
 }
+
+// What fraction of the lyric's words appear in the message.
+// Tolerates extra words in the message (e.g. quoting a lyric mid-sentence).
+// Returns 0 for lyrics shorter than 3 words to avoid false positives.
+export function lyricContainmentScore(message: string, lyric: string): number {
+	const lyricWords = normalizeString(lyric).split(' ').filter(w => w.length > 0);
+	if (lyricWords.length < 3) {
+		return 0;
+	}
+	const msgWords = new Set(normalizeString(message).split(' ').filter(w => w.length > 0));
+	const matched = lyricWords.filter(w => msgWords.has(w)).length;
+	return matched / lyricWords.length;
+}

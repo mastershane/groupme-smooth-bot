@@ -81,6 +81,80 @@ app.post('/ask', async (req, res) => {
 
 const bots = [new TriggerWordsBot(), new SmoothBot()];
 
+app.get('/test', (req, res) => {
+  res.send(`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmoothBot Tester</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 60px auto; padding: 0 16px; background: #111; color: #eee; }
+    h1 { font-size: 1.4rem; margin-bottom: 4px; }
+    p.sub { color: #888; margin-top: 0; margin-bottom: 24px; font-size: 0.9rem; }
+    textarea { width: 100%; box-sizing: border-box; padding: 10px; font-size: 1rem; border-radius: 6px; border: 1px solid #444; background: #1e1e1e; color: #eee; resize: vertical; }
+    button { margin-top: 10px; padding: 10px 24px; font-size: 1rem; border-radius: 6px; border: none; background: #c0392b; color: #fff; cursor: pointer; }
+    button:hover { background: #e74c3c; }
+    #result { margin-top: 24px; padding: 16px; border-radius: 6px; background: #1e1e1e; border: 1px solid #333; min-height: 48px; white-space: pre-wrap; word-break: break-word; }
+    .match { border-color: #27ae60; }
+    .no-match { border-color: #555; color: #888; }
+    .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #888; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h1>SmoothBot Tester</h1>
+  <p class="sub">Type a message and see how the bots respond.</p>
+  <textarea id="msg" rows="3" placeholder="Man it's a hot one…"></textarea>
+  <br>
+  <button onclick="test()">Test</button>
+  <div id="result" class="no-match"><span style="color:#555">Response will appear here.</span></div>
+  <script>
+    document.getElementById('msg').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); test(); }
+    });
+    async function test() {
+      const text = document.getElementById('msg').value.trim();
+      if (!text) return;
+      const el = document.getElementById('result');
+      el.className = 'no-match';
+      el.textContent = 'Checking…';
+      try {
+        const res = await fetch('/match', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text })
+        });
+        const data = await res.json();
+        if (data.isMatch) {
+          el.className = 'match';
+          el.textContent = data.responseText;
+        } else {
+          el.className = 'no-match';
+          el.textContent = 'No match.';
+        }
+      } catch (e) {
+        el.textContent = 'Error: ' + e.message;
+      }
+    }
+  </script>
+</body>
+</html>`);
+});
+
+app.post('/match', async (req, res) => {
+  const text: string = req.body?.text;
+  if (!text) {
+    return res.status(400).json({ error: 'Missing text in request body.' });
+  }
+  for (const bot of bots) {
+    const result = await bot.match(text);
+    if (result.isMatch) {
+      return res.json({ isMatch: true, responseText: result.responseText });
+    }
+  }
+  return res.json({ isMatch: false, responseText: '' });
+});
+
 app.post('/', new GroupMeMessageMatchBotRunner(bots).respond);
 
 const port = Number(process.env.PORT || 5654);
