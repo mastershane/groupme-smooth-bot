@@ -1,5 +1,5 @@
 import { smoothArray } from "./smooth-data";
-import { textCosineSimilarity, lyricContainmentScore } from "./cosine-similarity";
+import { textCosineSimilarity, lyricContainmentScore, lyricBigramScore } from "./cosine-similarity";
 import { robDataArray } from "./rob-thomas-data";
 import { BedrockRuntimeClient } from "@aws-sdk/client-bedrock-runtime";
 
@@ -76,7 +76,8 @@ export class SmoothBot implements IMatchBot {
 			line: lyricLine,
 			match: Math.max(
 				textCosineSimilarity(cleanText, lyricLine),
-				lyricContainmentScore(cleanText, lyricLine)
+				lyricContainmentScore(cleanText, lyricLine),
+				lyricBigramScore(cleanText, lyricLine)
 			)
 		})).sort((a, b) => b.match - a.match)[0]
 

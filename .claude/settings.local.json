@@ -8,7 +8,16 @@
       "Bash(npx cdk *)",
       "PowerShell(Set-Location \"C:\\\\Users\\\\shane\\\\OneDrive\\\\Documents\\\\GitHub\\\\groupme-smooth-bot\\\\infra\"; npx cdk synth --quiet --no-version-reporting 2>&1; Write-Host \"--- template size \\(bytes\\) ---\"; \\(Get-Item cdk.out/SmoothBotStack.template.json\\).Length)",
       "Bash(aws ec2 *)",
-      "Bash(aws cloudformation *)"
+      "Bash(aws cloudformation *)",
+      "Bash(ls -la \"C:\\\\\\\\Users\\\\\\\\shane\\\\\\\\OneDrive\\\\\\\\Documents\\\\\\\\GitHub\\\\\\\\groupme-smooth-bot\\\\\\\\src\\\\\\\\\")",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(node .)",
+      "Bash(Start-Sleep -Seconds 3)",
+      "Bash(curl -s http://localhost:5654/test)",
+      "Bash(Select-String -Pattern \"SmoothBot\")",
+      "Bash(Select-Object -First 1)",
+      "PowerShell(netstat -ano)"
     ]
   }
 }

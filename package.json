@@ -8,6 +8,7 @@
     "build": "tsc",
     "prestart": "npm run build",
     "start": "node .",
+    "start:web": "npm run build && cross-env ENABLE_DISCORD=false node .",
     "test": "echo \"Error: no test specified\" && exit 1",
     "infra:install": "cd infra && npm install",
     "infra:deploy": "cd infra && npm run deploy",
@@ -33,6 +34,7 @@
     "@types/dotenv": "^8.2.0",
     "@types/express": "^4.17.21",
     "@types/node": "^24.9.1",
+    "cross-env": "^10.1.0",
     "tslint": "^6.1.2",
     "typescript": "^5.9.3"
   }

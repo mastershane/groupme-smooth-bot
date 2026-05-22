@@ -160,17 +160,19 @@ app.post('/', new GroupMeMessageMatchBotRunner(bots).respond);
 const port = Number(process.env.PORT || 5654);
 app.listen(port)
 
-const Intents = Discord.Intents;
+if (process.env.ENABLE_DISCORD !== 'false') {
+  const Intents = Discord.Intents;
+  const client = new Discord.Client({ intents: [Intents.FLAGS.GUILDS, Intents.FLAGS.GUILD_MESSAGES] });
 
-const client = new Discord.Client({ intents: [Intents.FLAGS.GUILDS, Intents.FLAGS.GUILD_MESSAGES] });
+  client.on('ready', () => {
+    console.log(`Logged in as ${client.user.tag}!`);
+  });
 
-client.on('ready', () => {
-  console.log(`Logged in as ${client.user.tag}!`);
-});
+  client.on('messageCreate', new DiscordBotRunner(bots).respond);
 
-client.on('messageCreate', new DiscordBotRunner(bots).respond);
-
-
-client.login(process.env.DISCORD_CLIENT_TOKEN);
+  client.login(process.env.DISCORD_CLIENT_TOKEN);
+} else {
+  console.log('Discord integration disabled (ENABLE_DISCORD=false).');
+}
 
 

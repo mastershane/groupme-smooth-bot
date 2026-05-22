@@ -72,15 +72,61 @@ export function textCosineSimilarity(strA: string, strB: string) {
 	return cosineSimilarity(termFreqVecA, termFreqVecB);
 }
 
-// What fraction of the lyric's words appear in the message.
-// Tolerates extra words in the message (e.g. quoting a lyric mid-sentence).
-// Returns 0 for lyrics shorter than 3 words to avoid false positives.
-export function lyricContainmentScore(message: string, lyric: string): number {
+const STOP_WORDS = new Set([
+	'a', 'an', 'the',
+	'and', 'or', 'but', 'so', 'yet', 'nor',
+	'i', 'me', 'my', 'we', 'our', 'you', 'your', 'he', 'his', 'she', 'her',
+	'it', 'its', 'they', 'them', 'their',
+	'is', 'am', 'are', 'was', 'were', 'be', 'been', 'being',
+	'have', 'has', 'had', 'do', 'does', 'did',
+	'will', 'would', 'could', 'should', 'can', 'may', 'might',
+	'of', 'in', 'on', 'at', 'to', 'for', 'with', 'from', 'by',
+	'about', 'as', 'up', 'out', 'if', 'than', 'then', 'that',
+	'this', 'these', 'those', 'not', 'no', 'oh', 'well',
+]);
+
+function meaningfulWords(str: string): string[] {
+	return normalizeString(str)
+		.split(' ')
+		.filter(w => w.length > 0 && !STOP_WORDS.has(w));
+}
+
+// What fraction of the lyric's consecutive word pairs (bigrams) appear in the
+// message in the same order. Uses all words (not just meaningful ones) so that
+// pairs like "hot one" or "midday sun" stay intact, while scattered common words
+// that happen to share a lyric never form the right consecutive pairs.
+// Returns 0 for lyrics with fewer than 2 words.
+export function lyricBigramScore(message: string, lyric: string): number {
 	const lyricWords = normalizeString(lyric).split(' ').filter(w => w.length > 0);
-	if (lyricWords.length < 3) {
+	if (lyricWords.length < 2) {
 		return 0;
 	}
-	const msgWords = new Set(normalizeString(message).split(' ').filter(w => w.length > 0));
+	const msgWords = normalizeString(message).split(' ').filter(w => w.length > 0);
+
+	const msgBigrams = new Set<string>();
+	for (let i = 0; i < msgWords.length - 1; i++) {
+		msgBigrams.add(msgWords[i] + ' ' + msgWords[i + 1]);
+	}
+
+	let matched = 0;
+	for (let i = 0; i < lyricWords.length - 1; i++) {
+		if (msgBigrams.has(lyricWords[i] + ' ' + lyricWords[i + 1])) {
+			matched++;
+		}
+	}
+	return matched / (lyricWords.length - 1);
+}
+
+// What fraction of the lyric's *meaningful* words appear in the message.
+// Ignores stop words so that common words like "and", "its", "like" don't
+// produce false matches on unrelated long messages.
+// Returns 0 if the lyric has fewer than 2 meaningful words.
+export function lyricContainmentScore(message: string, lyric: string): number {
+	const lyricWords = meaningfulWords(lyric);
+	if (lyricWords.length < 2) {
+		return 0;
+	}
+	const msgWords = new Set(meaningfulWords(message));
 	const matched = lyricWords.filter(w => msgWords.has(w)).length;
 	return matched / lyricWords.length;
 }
