@@ -17,7 +17,18 @@
       "Bash(curl -s http://localhost:5654/test)",
       "Bash(Select-String -Pattern \"SmoothBot\")",
       "Bash(Select-Object -First 1)",
-      "PowerShell(netstat -ano)"
+      "PowerShell(netstat -ano)",
+      "Bash(ls \"C:\\\\Users\\\\shane\\\\OneDrive\\\\Documents\\\\GitHub\")",
+      "Bash(npx create-react-router@latest \"C:\\\\Users\\\\shane\\\\OneDrive\\\\Documents\\\\GitHub\\\\david_exe\" --yes)",
+      "Bash(npm view *)",
+      "Bash(npm ls *)",
+      "Bash(node -e \"console.log\\(require\\('./package.json'\\).dependencies\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(node -e \"console.log\\(require\\('path'\\).resolve\\('dist/rob-mcp-server.js'\\)\\)\")",
+      "Bash(claude mcp *)",
+      "PowerShell(claude mcp add rob-thomas-facts -- node \"C:\\\\Users\\\\shane\\\\OneDrive\\\\Documents\\\\GitHub\\\\groupme-smooth-bot\\\\dist\\\\rob-mcp-server.js\")",
+      "Read(//c/Users/shane/**)",
+      "Read(//c/Users/shane/.claude/**)"
     ]
   }
 }
